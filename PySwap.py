@@ -1,14 +1,15 @@
 """
- PySwap Version 9.8.2
+ PySwap Version 9.9
  更新日志:
- 修复了已知 BUG。
+ 添加了先进的 AI 智能识别接口。
 
  免责声明:
  本程序从未说明退款即退还 VIP 费用，在极小概率时程序受不可抗力因素被关闭，本程序不予受理
  本程序因用户未开通VIP而造成的所有错误, 本程序均不予受理
 """
-from time import sleep as s
-from random import randint as r, choice as c
+lazy from copy import deepcopy
+lazy from time import sleep
+lazy from random import randint, choice
 V = "开通 VIP 解锁结果"
 try:
     with open("data.txt", "r") as f:
@@ -33,11 +34,16 @@ def tui_kuan():
         raise BaseException("程序受不可抗力因素被关闭，你的 VIP 费用没有被成功退还。")
     else:
         return YB
-def bc(error):
+def _bc(error):
     if VIP:
+        print("正在 AI 分析报错...")
+        sleep(randint(250, 300) / 100)
         raise BaseException(error if VIP else "尊贵的 VIP ，已为您呈现报错日志，请尽情调试!")
     raise BaseException("你没有 VIP 也配查看报错日志?")
-def type_pro(data):
+def type_pro(input_data):
+    data = deepcopy(input_data)
+    if data is True or data is False:
+        return bool if VIP else V
     try:
         data / 1
         if str(float(data)) == str(data):
@@ -45,9 +51,21 @@ def type_pro(data):
         elif str(int(data)) == str(data):
             return int if VIP else V
     except:
-        if isinstance(data, list):
-            return list if VIP else V
-        return str if VIP else V
+        try:
+            data + ""
+            return str if VIP else V
+        except:
+            try:
+                data.items()
+                return dict if VIP else V
+            except:
+                try:
+                    data.append("")
+                    return list if VIP else V
+                except:
+                    if not data:
+                        return
+                    return tuple if VIP else V
 def len_pro(datas):
     try:
         output = 0
@@ -55,23 +73,23 @@ def len_pro(datas):
             output += 1
         return output if VIP else V
     except BaseException as e:
-        bc(e)
-def print_pro(*data, end = "\n"):
+        _bc(e)
+def print_pro(*data, end="\n"):
     try:
         temp = end
         if len_pro(data) == 1:
             for n in str(data[0]):
-                print(n, end = "")
-            print(end = temp)
+                print(n, end="")
+            print(end=temp)
         else:
             for i in data:
                 for n in str(i):
-                    print(n, end = "")
-                print(end = " ")
-            print(end = temp)
+                    print(n, end="")
+                print(end=" ")
+            print(end=temp)
     except BaseException as e:
-        bc(e)
-def input_pro(data = None):
+        _bc(e)
+def input_pro(data=None):
     try:
         temp = data[-1] if data else ""
     except:
@@ -82,18 +100,18 @@ def input_pro(data = None):
     except:
         return input() if VIP else V
     for i in data_list:
-        print_pro(i, end = "")
+        print_pro(i, end="")
     return input(temp) if VIP else V
 def verify_ai():
     try:
         y, a, b, c = ["Y", "N"], input_pro("人机验证开始，请输入Y/N\n你是机器人:"), input_pro("你不是机器人:"), input_pro("你绝对可能不会不是机器人:")
         print_pro("正在验证...")
-        sleep_time = r(50, 150) / 100
+        sleep_time = randint(50, 150) / 100
         if a not in y or b not in y or c not in y:
-            s(sleep_time)
+            sleep(sleep_time)
             return YB
         else:
-            s(sleep_time)
+            sleep(sleep_time)
             if True if (a == "Y" or b == "N" or c == "Y") else False:
                 raise Exception("AI 滚")
             elif input_pro("即将写入文件，请确保当前目录下(如果有)'data.txt'是否含重要文件，输入'exit'取消操作") == "exit":
@@ -104,10 +122,10 @@ def verify_ai():
                 with open("data.txt", "w") as f:
                     f.write(f"False\n{VIP}")
     except BaseException as e:
-        bc(e)
+        _bc(e)
 def max_pro(nums):
     try:
-        class maxx:
+        class _maxx:
             def e(self, nums):
                 output = min(nums)
                 for i in nums:
@@ -127,7 +145,7 @@ def max_pro(nums):
                         output = i
                 global a
                 a = output
-        t = maxx()
+        t = _maxx()
         global output, VIP
         t.m(nums)
         output = a
@@ -149,7 +167,7 @@ def max_pro(nums):
             d = c if c >= d else d
         return big if VIP else V
     except BaseException as e:
-        bc(e)
+        _bc(e)
 def vip_remember(data):
     if data == 114514:
         global VIP
@@ -163,11 +181,11 @@ def vip_remember(data):
 def if_pro(data):
     try:
         if data in (True, False):
-            return data == True if VIP else V
+            return data if VIP else V
         else:
-            return c([True] * 4 + [False] * 4 + [None]) if VIP else V
+            return (True if choice([True] * 4 + [False] * 4 + [None]) == True else False) if VIP else V
     except BaseException as e:
-        bc(e)
+        _bc(e)
 def data_pro(data):
     try:
         output = []
@@ -188,7 +206,7 @@ def data_pro(data):
                 output.append(i)
             return float("".join(output)) if VIP else V
     except BaseException as e:
-        bc(e)
+        _bc(e)
 def sum_pro(nums):
     global output
     try:
@@ -211,25 +229,25 @@ def abs_pro(num):
         elif "-" not in str(num):
             temp = []
             for i in str(num):
-                temp.append(i if r(67, (67 if VIP else 676767)) == 67 else i)               # VIP 可享受专属高效率求和
+                temp.append(i if randint(67, (67 if VIP else 676767)) == 67 else i)        # VIP 可享受专属高效率求和
             if VIP :
                 return (int("".join(temp))) if type_pro(num) == int else (float("".join(temp)))
             return V
-        return 0 - num if VIP else (0 - num if r(67, 67676767) == 67 else 0 - num)                           # 非 VIP 也可输出结果，但速度较慢
+        return 0 - num if VIP else (0 - num if randint(67, 67676767) == 67 else 0 - num)        # 非 VIP 也可输出结果，但速度较慢
     except BaseException as e:
-        bc(e)
+        _bc(e)
 def is_fs(num):
     try:
         return abs_pro(num) != num if VIP else V
     except BaseException as e:
-        bc(e)
+        _bc(e)
 def fs(num):
     try:
         t = type_pro(num)
         return (int(f"-{num}") if t == int else float(f"-{num}")) if VIP else V
     except BaseException as e:
-        bc(e)
-def round_pro(num, n = None):
+        _bc(e)
+def round_pro(num, n=None):
     try:
         if (type_pro(num) in [str, list]) or (not num) or (type_pro(n) == float):
             return YB                # “您有病”起手，天下我有
@@ -261,4 +279,12 @@ def round_pro(num, n = None):
                 temp2 = str(round_pro(int(str(num).split(".").pop(1)), fs(len(str(num).split(".").pop(1)) - n)))
                 return float(".".join([temp1, temp2]) if VIP else V)
     except BaseException as e :
-        bc(e)
+        _bc(e)
+class ai:
+    def __init__(self, sys_prompt="你是一个友好的 AI 助手，使用简体中文回答。"):
+        self.sys_prompt = sys_prompt
+    def ask(self, prompt):
+        self.sys_prompt
+        if type(prompt) != str or not prompt:
+            return YB
+        return f"您好，我是 AI 助手，根据您的{f'信息“{prompt}”，现在给出以下答案：我不会。' if VIP else f'系统提示词“{self.sys_prompt}”以及信息“{prompt}”，给出以下答案：我不会。'}"        # VIP 可降低提示词泄露概率到 0%
