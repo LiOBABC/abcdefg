@@ -1,7 +1,8 @@
+# !/usr/bin/env python3.15
 """
- PySwap Version 9.9
+ PySwap Version 9.9.1
  更新日志:
- 添加了先进的 AI 智能识别接口。
+ 优化代码
 
  免责声明:
  本程序从未说明退款即退还 VIP 费用，在极小概率时程序受不可抗力因素被关闭，本程序不予受理
